@@ -1,6 +1,6 @@
 import { useState } from "react";
 import "./App.css";
-
+import ReactMarkdown from "react-markdown";
 function App() {
   const [file, setFile] = useState(null);
   const [question, setQuestion] = useState("");
@@ -138,7 +138,7 @@ const askQuestion = async () => {
   <section className="answer-section">
     <h2>Answer</h2>
 
-    <p>{answer}</p>
+    <ReactMarkdown>{answer}</ReactMarkdown>
 
     {sources.length > 0 && (
       <div className="sources">
