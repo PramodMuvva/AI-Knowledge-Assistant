@@ -49,7 +49,7 @@ collection = chroma_client.get_collection(
 # Gemini
 # -----------------------------
 
-gemini_client = genai.Client()
+gemini_client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
 
 # -----------------------------
@@ -103,9 +103,9 @@ Question:
 """
 
     # Ask Gemini
-    response = gemini_client.interactions.create(
-        model="gemini-3.8-flash",
-        input=prompt
+    response = gemini_client.models.generate_content(
+        model="gemini-2.0-flash",
+        contents=prompt
     )
 
     # Prepare sources
@@ -119,7 +119,7 @@ Question:
         })
 
     return {
-        "answer": response.output_text,
+        "answer": response.text,
         "sources": sources
     }
 @app.post("/upload")
